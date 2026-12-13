@@ -27,6 +27,24 @@ COMPATIBILITY_MAX = 500
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
+class _FrontmatterLoader(yaml.SafeLoader):
+    """Safe loader that keeps YAML 1.1 booleans as plain text."""
+
+    pass
+
+
+# Skill fields are text. YAML 1.1's implicit resolver turns bare "no"/"yes"/
+# "on"/"off" into booleans, which would reject otherwise valid skill names.
+_FrontmatterLoader.yaml_implicit_resolvers = {
+    key: [
+        (tag, regexp)
+        for tag, regexp in resolvers
+        if tag != "tag:yaml.org,2002:bool"
+    ]
+    for key, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
+}
+
+
 def read_frontmatter(text):
     """Return (frontmatter_dict, error). Exactly one of them is None."""
     lines = text.splitlines()
@@ -40,7 +58,7 @@ def read_frontmatter(text):
         return None, "frontmatter is missing its closing '---' line"
 
     try:
-        data = yaml.safe_load("\n".join(lines[1:end]))
+        data = yaml.load("\n".join(lines[1:end]), Loader=_FrontmatterLoader)
     except yaml.YAMLError as exc:
         return None, f"frontmatter is not valid YAML: {exc}"
 
