@@ -102,6 +102,14 @@ class ValidateSkillTest(unittest.TestCase):
         skill = self.make_skill("my-skill", self.frontmatter(name="123"))
         self.assertEqual(validate_skill(skill), ["'name' must be text"])
 
+    def test_yaml_boolean_words_are_valid_text_names(self):
+        # "no", "yes", "on" and "off" are legal lowercase skill names, but
+        # PyYAML resolves them to booleans under YAML 1.1's implicit rules.
+        for name in ["no", "yes", "on", "off"]:
+            with self.subTest(name=name):
+                skill = self.make_skill(name, self.frontmatter(name=name))
+                self.assertEqual(validate_skill(skill), [])
+
 
 class MainTest(unittest.TestCase):
     def test_exit_codes(self):
