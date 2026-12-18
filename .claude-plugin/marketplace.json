@@ -1,0 +1,15 @@
+{
+  "name": "ai-design-skills",
+  "description": "Design skills for AI coding tools from elayadesign.",
+  "owner": {
+    "name": "elayadesign",
+    "url": "https://github.com/elayadesign"
+  },
+  "plugins": [
+    {
+      "name": "ai-design-skills",
+      "source": "./",
+      "description": "Landing page design and Figma design skills."
+    }
+  ]
+}

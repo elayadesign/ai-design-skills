@@ -49,6 +49,43 @@ Add `-y` to skip confirmations. Skills land in `.claude/skills/` for Claude Code
 
 Then just ask, in plain language, for what the skill covers.
 
+### Install as an agent plugin
+
+The same two skills ship as a plugin for Claude Code and Codex.
+
+**Claude Code**
+
+```bash
+/plugin marketplace add elayadesign/ai-design-skills
+/plugin install ai-design-skills@ai-design-skills
+```
+
+On Claude Code 2.1.275 or later this works in one step:
+
+```bash
+/plugin install ai-design-skills --marketplace elayadesign/ai-design-skills
+```
+
+Update later with `/plugin update ai-design-skills` (or `claude plugin update ai-design-skills`), remove with `/plugin uninstall ai-design-skills`.
+
+**Codex**
+
+```bash
+codex plugin marketplace add elayadesign/ai-design-skills
+codex plugin add ai-design-skills@ai-design-skills
+```
+
+The plugin bundles both skills (`landing-page-design` and `figma-designer`). In Claude Code they are namespaced as `ai-design-skills:landing-page-design` and `ai-design-skills:figma-designer`; in Codex they are available as `landing-page-design` and `figma-designer`.
+
+#### Prerequisites for figma-designer
+
+The plugin only bundles the skill files. `figma-designer` adds design rules on top of the official Figma tooling, which still has to be installed separately:
+
+- A Figma MCP server connected to your Figma account (the skill uses its `use_figma` and `search_design_system` tools).
+- The official Figma skills: `figma-use` (load it before any `use_figma` call), plus `figma-generate-design` for full screens and pages and `figma-generate-library` for component libraries and tokens.
+
+`landing-page-design` has no extra dependencies.
+
 <details>
 <summary><b>Manual install</b></summary>
 

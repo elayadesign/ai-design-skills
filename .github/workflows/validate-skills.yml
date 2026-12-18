@@ -26,3 +26,6 @@ jobs:
 
       - name: Validate SKILL.md files
         run: python scripts/validate_skills.py skills
+
+      - name: Validate plugin manifests
+        run: python scripts/validate_plugins.py .
