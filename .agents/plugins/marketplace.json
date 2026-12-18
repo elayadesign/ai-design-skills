@@ -1,0 +1,20 @@
+{
+  "name": "ai-design-skills",
+  "interface": {
+    "displayName": "AI Design Skills"
+  },
+  "plugins": [
+    {
+      "name": "ai-design-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}

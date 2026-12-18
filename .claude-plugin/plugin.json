@@ -1,0 +1,14 @@
+{
+  "name": "ai-design-skills",
+  "displayName": "AI Design Skills",
+  "version": "1.0.0",
+  "description": "Design skills for AI coding tools: landing page design and Figma design.",
+  "author": {
+    "name": "elayadesign",
+    "url": "https://github.com/elayadesign"
+  },
+  "homepage": "https://github.com/elayadesign/ai-design-skills",
+  "repository": "https://github.com/elayadesign/ai-design-skills",
+  "license": "MIT",
+  "keywords": ["design", "landing-page", "figma", "skills"]
+}
